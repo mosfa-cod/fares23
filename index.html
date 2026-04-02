@@ -1,0 +1,299 @@
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الحروف A-Z</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Amiri:wght@700&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #1e293b;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.5s ease;
+        }
+        
+        /* شاشة المقدمة الملكية */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, #1e3a8a, #0f172a);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .royal-card {
+            background: linear-gradient(to bottom, #ffffff, #f8fafc);
+            padding: 3rem 2rem;
+            border-radius: 2.5rem;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3), 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            border: 4px solid #fbbf24; /* إطار ذهبي */
+            transform: scale(0.9);
+            animation: popIn 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .royal-title {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(to bottom, #b45309, #fbbf24);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        .supervisor-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            border-top: 2px solid #e2e8f0;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 10px 0;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        @keyframes popIn { to { transform: scale(1); } }
+
+        /* الأجندة العلوية */
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+            gap: 10px;
+            padding: 15px;
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-bottom: 4px solid #e2e8f0;
+        }
+        .letter-btn {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            color: #1e293b;
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+        }
+        .letter-btn.active {
+            background-color: #2563eb;
+            color: white;
+            transform: scale(1.1);
+            border-color: #1d4ed8;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* البطاقة التفاعلية */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 340px;
+            height: 540px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flipped { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 10px solid rgba(255,255,255,0.2);
+        }
+        .card-back { transform: rotateY(180deg); color: white; }
+        .letter-badge { font-size: 5rem; font-weight: 900; }
+        .floating { animation: float 3s infinite ease-in-out; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        .reading-active { color: #fbbf24; text-decoration: underline; font-weight: 900; }
+        .btn-action {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- شاشة المقدمة الملكية -->
+    <div id="splash-screen">
+        <div class="royal-card">
+            <h1 class="royal-title">أكاديمية المستقبل</h1>
+            <p class="text-xl text-slate-500 font-bold tracking-widest uppercase mb-4">The Future Academy</p>
+            
+            <div class="text-6xl mb-4">👑</div>
+            
+            <div class="text-sm text-slate-400 font-bold uppercase mb-1">إشراف الأستاذ</div>
+            <div class="supervisor-name">مصطفى عبد العال دحروج</div>
+            
+            <button onclick="startApp()" class="mt-4 bg-gradient-to-r from-blue-600 to-blue-800 text-white px-12 py-5 rounded-full text-2xl font-black shadow-2xl hover:shadow-blue-500/50 transition active:scale-95 border-b-4 border-blue-900">
+                ابدأ رحلة التعلم 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="alphabetNav" class="alphabet-grid overflow-y-auto max-h-40"></div>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-4">
+        <div class="card-container" id="cardClickArea">
+            <div id="card" class="card-inner">
+                <div id="frontStyle" class="card-front">
+                    <div class="w-full flex justify-between items-start">
+                        <span id="displayLetterLarge" class="letter-badge text-white">A</span>
+                        <button id="listenLetterBtn" class="w-12 h-12 bg-white/30 rounded-full text-2xl">🔊</button>
+                    </div>
+                    <div class="text-9xl floating" id="displayEmoji">🍎</div>
+                    <p class="text-white/80 font-bold">انقر لرؤية التفاصيل ✨</p>
+                </div>
+                <div id="backStyle" class="card-back">
+                    <h2 id="displayWord" class="text-5xl font-black tracking-wider uppercase">APPLE</h2>
+                    <div class="bg-black/10 p-4 rounded-2xl w-full text-center">
+                        <p id="displaySentence" class="text-2xl font-bold mb-2" dir="ltr"></p>
+                        <hr class="border-white/20 mb-2">
+                        <p id="displayTranslation" class="text-lg font-medium text-blue-100 italic"></p>
+                    </div>
+                    <button id="listenBtn" class="btn-action text-xl w-full py-4">🔊 استمع للجملة</button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6 flex gap-8">
+            <button onclick="prevLetter()" class="text-4xl text-white opacity-50 hover:opacity-100 transition">⬅️</button>
+            <button onclick="nextLetter()" class="text-4xl text-white opacity-50 hover:opacity-100 transition">➡️</button>
+        </div>
+    </main>
+
+    <script>
+        const data = {
+            'A': { word: 'Apple', emoji: '🍎', sentence: 'Have you eaten an apple?', translation: 'هل أكلت تفاحة؟', color: '#ef4444' },
+            'B': { word: 'Bear', emoji: '🐻', sentence: 'Can you roar like a bear?', translation: 'هل يمكنك الزئير مثل الدب؟', color: '#92400e' },
+            'C': { word: 'Castle', emoji: '🏰', sentence: 'Who lives in the castle?', translation: 'من يعيش في القلعة؟', color: '#6366f1' },
+            'D': { word: 'Dog', emoji: '🐶', sentence: 'Is a dog your friend?', translation: 'هل الكلب صديقك؟', color: '#844d36' },
+            'E': { word: 'Elephant', emoji: '🐘', sentence: 'The elephant is very big.', translation: 'الفيل كبير جداً.', color: '#64748b' },
+            'F': { word: 'Fish', emoji: '🐟', sentence: 'The fish swims in the river.', translation: 'السمكة تسبح في النهر.', color: '#0ea5e9' },
+            'G': { word: 'Giraffe', emoji: '🦒', sentence: 'The giraffe has a long neck.', translation: 'الزرافة لها رقبة طويلة.', color: '#f59e0b' },
+            'H': { word: 'Horse', emoji: '🐴', sentence: 'The horse runs very fast.', translation: 'الحصان يركض بسرعة كبيرة.', color: '#b45309' },
+            'I': { word: 'Ice cream', emoji: '🍦', sentence: 'I love ice cream!', translation: 'أنا أحب المثلجات!', color: '#ec4899' },
+            'J': { word: 'Jellyfish', emoji: '🪼', sentence: 'Jellyfish live in the sea.', translation: 'قنديل البحر يعيش في البحر.', color: '#d946ef' },
+            'K': { word: 'Kite', emoji: '🪁', sentence: 'The kite flies high.', translation: 'الطائرة الورقية تطير عالياً.', color: '#f97316' },
+            'L': { word: 'Lion', emoji: '🦁', sentence: 'The lion is strong.', translation: 'الأسد قوي.', color: '#ea580c' },
+            'M': { word: 'Monkey', emoji: '🐒', sentence: 'Monkeys like bananas.', translation: 'القرود تحب الموز.', color: '#78350f' },
+            'N': { word: 'Nest', emoji: '🪹', sentence: 'Birds live in nests.', translation: 'الطيور تعيش في الأعشاش.', color: '#16a34a' },
+            'O': { word: 'Octopus', emoji: '🐙', sentence: 'Octopus has eight arms.', translation: 'الأخطبوط له ثمانية أذرع.', color: '#7c3aed' },
+            'P': { word: 'Penguin', emoji: '🐧', sentence: 'Penguins live in the snow.', translation: 'البطاريق تعيش في الثلج.', color: '#0f172a' },
+            'Q': { word: 'Queen', emoji: '👑', sentence: 'The queen wears a crown.', translation: 'الملكة ترتدي تاجاً.', color: '#be185d' },
+            'R': { word: 'Rabbit', emoji: '🐇', sentence: 'Rabbits can hop fast.', translation: 'الأرانب يمكنها القفز بسرعة.', color: '#6b7280' },
+            'S': { word: 'Sun', emoji: '☀️', sentence: 'The sun is bright.', translation: 'الشمس مشرقة.', color: '#ca8a04' },
+            'T': { word: 'Tiger', emoji: '🐅', sentence: 'The tiger is fast.', translation: 'النمر سريع.', color: '#c2410c' },
+            'U': { word: 'Umbrella', emoji: '☂️', sentence: 'Umbrella keeps us dry.', translation: 'المظلة تبقينا جافين.', color: '#7e22ce' },
+            'V': { word: 'Violin', emoji: '🎻', sentence: 'The violin makes music.', translation: 'الكمان يصدر الموسيقى.', color: '#b91c1c' },
+            'W': { word: 'Whale', emoji: '🐋', sentence: 'Whales are very big.', translation: 'الحيتان كبيرة جداً.', color: '#1d4ed8' },
+            'X': { word: 'Xylophone', emoji: '🎶', sentence: 'Xylophone makes sounds.', translation: 'الإكسيليفون يصدر أصواتاً.', color: '#059669' },
+            'Y': { word: 'Yak', emoji: '🐂', sentence: 'Yaks live in the mountains.', translation: 'حيوان الياك يعيش في الجبال.', color: '#4b5563' },
+            'Z': { word: 'Zebra', emoji: '🦓', sentence: 'Zebras have black stripes.', translation: 'الحمار الوحشي له خطوط سوداء.', color: '#000000' }
+        };
+
+        let currentLetter = 'A';
+        const letters = Object.keys(data);
+        const card = document.getElementById('card');
+
+        function startApp() {
+            document.getElementById('splash-screen').style.transform = 'translateY(-100%)';
+            document.body.style.overflow = 'auto';
+            speak("Welcome to the Future Academy!", 0.8);
+        }
+
+        function init() {
+            const nav = document.getElementById('alphabetNav');
+            letters.forEach(l => {
+                const btn = document.createElement('div');
+                btn.className = 'letter-btn'; btn.id = `btn-${l}`; btn.innerText = l;
+                btn.onclick = (e) => { e.stopPropagation(); selectLetter(l); };
+                nav.appendChild(btn);
+            });
+            updateUI();
+        }
+
+        function selectLetter(l) {
+            currentLetter = l; card.classList.remove('flipped'); updateUI();
+        }
+
+        function updateUI() {
+            const item = data[currentLetter];
+            document.getElementById('frontStyle').style.backgroundColor = item.color;
+            document.getElementById('backStyle').style.backgroundColor = item.color;
+            document.body.style.backgroundColor = item.color + '22';
+            document.getElementById('displayLetterLarge').innerText = currentLetter;
+            document.getElementById('displayEmoji').innerText = item.emoji;
+            document.getElementById('displayWord').innerText = item.word;
+            document.getElementById('displayTranslation').innerText = item.translation;
+            document.getElementById('displaySentence').innerHTML = item.sentence.split(' ').map(word => `<span>${word}</span>`).join(' ');
+            document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-${currentLetter}`).classList.add('active');
+            document.getElementById(`btn-${currentLetter}`).scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        function nextLetter() { selectLetter(letters[(letters.indexOf(currentLetter) + 1) % letters.length]); }
+        function prevLetter() { selectLetter(letters[(letters.indexOf(currentLetter) - 1 + letters.length) % letters.length]); }
+
+        document.getElementById('cardClickArea').onclick = (e) => { if(!e.target.closest('button')) card.classList.toggle('flipped'); };
+        document.getElementById('listenLetterBtn').onclick = (e) => { e.stopPropagation(); speak(currentLetter, 0.5); };
+        document.getElementById('listenBtn').onclick = (e) => {
+            e.stopPropagation();
+            speak(data[currentLetter].word, 0.6);
+            setTimeout(() => speak(data[currentLetter].sentence, 0.6, true), 1200);
+        };
+
+        function speak(text, rate, highlight = false) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US'; utter.rate = rate;
+            if (highlight) {
+                utter.onboundary = (e) => {
+                    if (e.name === 'word') {
+                        const wordIdx = text.substring(0, e.charIndex).trim().split(' ').length - (e.charIndex === 0 ? 0 : 1);
+                        document.querySelectorAll('#displaySentence span').forEach((s, i) => {
+                            s.className = i === Math.max(0, wordIdx) ? 'reading-active' : '';
+                        });
+                    }
+                };
+                utter.onend = () => document.querySelectorAll('#displaySentence span').forEach(s => s.className = '');
+            }
+            window.speechSynthesis.speak(utter);
+        }
+
+        init();
+    </script>
+</body>
+</html>
